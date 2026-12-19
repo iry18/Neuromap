@@ -1,35 +1,30 @@
-const KEY = 'darwin_atlas_hemispheres_v1';
+const KEY = 'darwin_atlas_usability_v2';
 
 const SPECIMENS = [
-  { id: 'caliper', icon: '📐', name: 'Calibro di Darwin', desc: 'Selezione superata nell’emisfero Ragione.' },
-  { id: 'prism', icon: '🎨', name: 'Prisma Estetico', desc: 'Selezione superata nell’emisfero Creatività.' },
+  { id: 'caliper', icon: '📐', name: 'Calibro di Darwin', desc: 'Prima competenza chiusa in Ragione.' },
+  { id: 'prism', icon: '🎨', name: 'Prisma Estetico', desc: 'Prima competenza chiusa in Creatività.' },
   { id: 'bridge', icon: '🧬', name: 'Ponte delle Sinapsi', desc: 'Prima ibridazione tra Ragione e Creatività.' }
 ];
 
-const NODE_ART = {
-  ing: '⚙️',
-  data: '📊',
-  cucina: '🍲',
-  gotico: '🕯️',
-  ux: '✨',
-  sub: '🌿'
-};
+const NODE_ART = { ing: '⚙️', data: '📊', cucina: '🍲', gotico: '🕯️', ux: '✨', sub: '🌿' };
 
 const defaultState = {
   theme: 'sun',
   mascot: '🔭',
   dyslexia: false,
+  autoCloseMenu: true,
   showSubnodes: true,
   xp: 0,
+  resumeNote: 'Chiudere i 3 bug di CineBiblioTracker v1.0',
   unlockedSpecimens: [],
-  log: ['Mappa divisa in Ragione e Creatività pronta.'],
+  log: ['Atlante pronto per il test d’uso.'],
   nodes: [
-    { id: 'ing', title: 'Ingegneria & Controlli', hemi: 'reason', art: 'ing', energy: 'attivo', parentId: null, x: 520, y: 260, ideas: [{ id: 'r1', text: 'Analogia fisica per formule', done: true }, { id: 'r2', text: 'Macchine a stati in VHDL', done: false }], quiz: { q: 'Qual è la mossa più veloce su una formula ostica?', opts: ['Analogia o esempio numerico', 'Ignorarla'], ans: 0, specimen: 'caliper' }, tempts: ['Traduciamo un concetto in uno schizzo?'] },
-    { id: 'data', title: 'Dati & Analisi', hemi: 'reason', art: 'data', energy: 'scintilla', parentId: null, x: 430, y: 580, ideas: [{ id: 'r3', text: 'Pulizia dataset e query', done: false }], tempts: ['Un mini-grafico da 5 minuti?'] },
-    { id: 'bimby_sub', title: 'Bimby & Basi', hemi: 'creative', art: 'sub', energy: 'attivo', parentId: 'cucina', x: 1380, y: 200, ideas: [], tempts: ['Soffritto jolly per il freezer.'] },
-    { id: 'cucina', title: 'Cucina & Bimby', hemi: 'creative', art: 'cucina', energy: 'attivo', parentId: null, x: 1120, y: 310, ideas: [{ id: 'c1', text: '3 ingredienti del frigo', done: true }, { id: 'c2', text: 'Variante torta al cacao', done: true }], quiz: { q: 'A cosa serve una base pronta col Bimby?', opts: ['Ridurre l’attrito nei giorni pieni', 'Complicare la cena'], ans: 0, specimen: 'prism' }, tempts: ['Che ingredienti hai in frigo adesso?'] },
-    { id: 'gotico', title: 'Gotico & Cinema', hemi: 'creative', art: 'gotico', energy: 'scintilla', parentId: null, x: 1140, y: 630, ideas: [{ id: 'c3', text: 'Libro vs adattamento', done: false }], tempts: ['Ti va un titolo meno noto da brughiera?'] },
-    { id: 'ux', title: 'UX / UI & Grafica', hemi: 'creative', art: 'ux', energy: 'attivo', parentId: null, x: 1360, y: 780, ideas: [{ id: 'c4', text: 'Gerarchia visiva', done: true }, { id: 'c5', text: 'Accessibilità & contrasto', done: true }], tempts: ['5 minuti su una palette?'] }
+    { id: 'ing', title: 'Ingegneria & Controlli', hemi: 'reason', vibe: 'focus', art: 'ing', energy: 'attivo', parentId: null, nextStep: '1 schema + 1 esempio numerico', x: 470, y: 270, ideas: [{ id: 'r1', text: 'Mappare i prossimi 2 appelli', done: false }, { id: 'r2', text: 'Scheda concettuale esame attivo', done: false }] },
+    { id: 'data', title: 'Dati & Portfolio', hemi: 'reason', vibe: '10m', art: 'data', energy: 'scintilla', parentId: null, nextStep: 'Scrivere README essenziale con 2 screenshot', x: 430, y: 610, ideas: [{ id: 'r3', text: 'README essenziale CineBiblioTracker', done: false }] },
+    { id: 'bimby_sub', title: 'Bimby & Soffritti', hemi: 'creative', vibe: '10m', art: 'sub', energy: 'attivo', parentId: 'cucina', nextStep: 'Porzionare base per 3 giorni', x: 1350, y: 210, ideas: [] },
+    { id: 'cucina', title: 'Cucina & Bimby', hemi: 'creative', vibe: 'relax', art: 'cucina', energy: 'attivo', parentId: null, nextStep: 'Cena veloce con 3 ingredienti', x: 1110, y: 310, ideas: [{ id: 'c1', text: '3 ingredienti del frigo', done: true }, { id: 'c2', text: 'Torta cacao variante', done: false }] },
+    { id: 'gotico', title: 'Gotico & Cinema', hemi: 'creative', vibe: 'relax', art: 'gotico', energy: 'scintilla', parentId: null, nextStep: 'Confronto libro vs adattamento', x: 1120, y: 620, ideas: [{ id: 'c3', text: 'Scheda su CineBiblioTracker', done: false }] },
+    { id: 'ux', title: 'UX / UI & Grafica', hemi: 'creative', vibe: 'focus', art: 'ux', energy: 'attivo', parentId: null, nextStep: 'Controllare contrasto su modal', x: 1330, y: 780, ideas: [{ id: 'c4', text: 'Gerarchia visiva', done: true }, { id: 'c5', text: 'Contrasto & leggibilità', done: true }] }
   ],
   edges: [
     { from: 'ing', to: 'data' },
@@ -40,64 +35,125 @@ const defaultState = {
   ]
 };
 
-let state = JSON.parse(localStorage.getItem(KEY) || 'null') || structuredClone(defaultState);
-let activeNodeId = null, connectMode = false, connectFrom = null, currentTempt = null;
+function normalizeState(raw) {
+  const base = structuredClone(defaultState);
+  if (!raw || typeof raw !== 'object') return base;
+  const merged = { ...base, ...raw };
+  merged.nodes = Array.isArray(raw.nodes) && raw.nodes.length ? raw.nodes.map((n, i) => ({
+    id: String(n.id || `n_${i}`),
+    title: String(n.title || 'Nodo'),
+    hemi: n.hemi === 'reason' ? 'reason' : 'creative',
+    vibe: ['10m', 'focus', 'relax'].includes(n.vibe) ? n.vibe : '10m',
+    art: n.art || (n.hemi === 'reason' ? 'ing' : 'ux'),
+    energy: ['attivo', 'scintilla', 'riposo'].includes(n.energy) ? n.energy : 'scintilla',
+    parentId: n.parentId || null,
+    nextStep: String(n.nextStep || ''),
+    x: Number.isFinite(Number(n.x)) ? Number(n.x) : (n.hemi === 'reason' ? 450 : 1120),
+    y: Number.isFinite(Number(n.y)) ? Number(n.y) : 260 + (i % 3) * 220,
+    ideas: Array.isArray(n.ideas) ? n.ideas.map((it, j) => ({
+      id: String(it.id || `i_${i}_${j}`),
+      text: String(it.text || ''),
+      done: Boolean(it.done)
+    })) : []
+  })) : base.nodes;
+  const validIds = new Set(merged.nodes.map((n) => n.id));
+  merged.edges = Array.isArray(raw.edges)
+    ? raw.edges.filter((e) => e && validIds.has(e.from) && validIds.has(e.to) && e.from !== e.to)
+    : [];
+  merged.unlockedSpecimens = Array.isArray(raw.unlockedSpecimens) ? raw.unlockedSpecimens : [];
+  merged.log = Array.isArray(raw.log) ? raw.log : [];
+  merged.autoCloseMenu = raw.autoCloseMenu !== false;
+  merged.showSubnodes = raw.showSubnodes !== false;
+  merged.xp = Number.isFinite(Number(raw.xp)) ? Number(raw.xp) : 0;
+  return merged;
+}
+
+let state = normalizeState(JSON.parse(localStorage.getItem(KEY) || 'null'));
+let activeNodeId = null;
+let connectMode = false, connectFrom = null;
+let unlinkMode = false, unlinkFrom = null;
+let currentTempt = null;
+let viewMode = 'map', activeTag = 'all', activeVibe = 'all', carIndex = 0;
 let panX = 0, panY = 0, scale = 0.72, isPanning = false, panStartX = 0, panStartY = 0;
+let toastTimer = null;
 
 const wrap = document.getElementById('canvas-wrap');
 const viewport = document.getElementById('viewport');
 const svg = document.getElementById('edges');
 const nodesLayer = document.getElementById('nodes-layer');
 const menuPanel = document.getElementById('menu-panel');
+const connectBtn = document.getElementById('btn-connect');
+const unlinkBtn = document.getElementById('btn-unlink');
+const autoCloseBtn = document.getElementById('btn-autoclose-menu');
 
 function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+
+function showToast(msg) {
+  let el = document.getElementById('atlas-toast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'atlas-toast';
+    el.className = 'toast';
+    el.setAttribute('role', 'status');
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+}
+
 function applyTransform() {
   viewport.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
   document.getElementById('zoom-label').textContent = `${Math.round(scale * 100)}%`;
 }
 
-function getEvoFigure(pct) {
-  if (pct >= 100) return '🧍';
-  if (pct >= 60) return '🚶';
-  if (pct >= 25) return '🌱';
-  return '🥚';
+function visibleNodes() {
+  return state.showSubnodes === false ? state.nodes.filter((n) => !n.parentId) : state.nodes;
 }
+
+function getEvoFigure(pct) { return pct >= 100 ? '🧍' : pct >= 60 ? '🚶' : pct >= 25 ? '🌱' : '🥚'; }
 
 function getStageLabel(node) {
   const ideas = node.ideas || [];
   if (!ideas.length) return '🥚 Fase embrionale';
   const done = ideas.filter((i) => i.done).length;
   const pct = Math.round((done / ideas.length) * 100);
-  if (pct === 100) return '🧍 Homo Erectus · Padronanza (100%)';
-  if (pct >= 50) return `🚶 Homo Habilis · In crescita (${pct}%)`;
-  return `🌱 Mutazione iniziale (${pct}%)`;
+  if (pct === 100) return '🧍 Homo Erectus · 100%';
+  if (pct >= 50) return `🚶 Homo Habilis · ${pct}%`;
+  return `🌱 Mutazione · ${pct}%`;
 }
 
 function updateProgress() {
   const calc = (hemi) => {
     const list = state.nodes.filter((n) => n.hemi === hemi);
-    const total = list.reduce((acc, n) => acc + (n.ideas || []).length, 0);
-    const done = list.reduce((acc, n) => acc + (n.ideas || []).filter((i) => i.done).length, 0);
+    const total = list.reduce((a, n) => a + (n.ideas || []).length, 0);
+    const done = list.reduce((a, n) => a + (n.ideas || []).filter((i) => i.done).length, 0);
     return total ? Math.round((done / total) * 100) : 0;
   };
-  const rPct = calc('reason');
-  const cPct = calc('creative');
+  const rPct = calc('reason'), cPct = calc('creative');
   document.getElementById('pct-reason').textContent = `${rPct}%`;
   document.getElementById('pct-creative').textContent = `${cPct}%`;
   document.getElementById('fig-reason').textContent = getEvoFigure(rPct);
   document.getElementById('fig-creative').textContent = getEvoFigure(cPct);
-  document.getElementById('bar-reason').setAttribute('width', String((rPct / 100) * 160));
-  document.getElementById('bar-creative').setAttribute('width', String((cPct / 100) * 160));
-
-  const lv = Math.floor(state.xp / 50) + 1;
-  document.getElementById('species-status').textContent = `🧬 Lv.${lv} · ${state.xp} XP`;
+  document.getElementById('bar-reason').setAttribute('width', String((rPct / 100) * 170));
+  document.getElementById('bar-creative').setAttribute('width', String((cPct / 100) * 170));
+  document.getElementById('species-status').textContent = `🧬 Lv.${Math.floor(state.xp / 50) + 1} · ${state.xp} XP`;
   document.getElementById('specimen-count').textContent = state.unlockedSpecimens.length;
 }
 
+function syncMenuAutoCloseUi() {
+  const on = Boolean(state.autoCloseMenu);
+  autoCloseBtn.textContent = on ? 'Auto-chiudi menu: ON' : 'Auto-chiudi menu: OFF';
+  autoCloseBtn.setAttribute('aria-pressed', String(on));
+}
+
 function applyPrefs() {
-  const isConst = state.theme === 'constellation';
-  document.body.dataset.theme = state.theme || 'sun';
-  document.getElementById('theme-select').value = state.theme || 'sun';
+  const theme = state.theme || 'sun';
+  const isConst = theme === 'constellation';
+  document.body.dataset.theme = theme;
+  document.getElementById('theme-select').value = theme;
+
   document.getElementById('mascot-group').hidden = !isConst;
   document.getElementById('mascot-badge').hidden = !isConst;
   document.getElementById('mascot-select').value = state.mascot || '🔭';
@@ -106,74 +162,142 @@ function applyPrefs() {
   document.body.classList.toggle('dyslexia', Boolean(state.dyslexia));
   document.getElementById('btn-dyslexia').setAttribute('aria-pressed', String(Boolean(state.dyslexia)));
 
+  syncMenuAutoCloseUi();
+
   const subOn = state.showSubnodes !== false;
   const subBtn = document.getElementById('btn-toggle-subs');
   subBtn.textContent = subOn ? '🌿 Sottonodi: ON' : '🌿 Sottonodi: OFF';
   subBtn.setAttribute('aria-pressed', String(subOn));
+
+  document.getElementById('resume-input').value = state.resumeNote || '';
   updateProgress();
 }
 
-function visibleNodes() {
-  return state.showSubnodes === false ? state.nodes.filter((n) => !n.parentId) : state.nodes;
+function resetLinkModes() {
+  connectMode = false; connectFrom = null;
+  unlinkMode = false; unlinkFrom = null;
+  connectBtn.classList.remove('connecting');
+  connectBtn.textContent = '🔗 Ibrida';
+  unlinkBtn.classList.remove('unlinking');
+  unlinkBtn.textContent = '✂️ Scollega';
 }
 
-function layoutHemispheres() {
-  const reason = state.nodes.filter((n) => n.hemi === 'reason' && !n.parentId);
-  const creative = state.nodes.filter((n) => n.hemi === 'creative' && !n.parentId);
-  reason.forEach((n, i) => { n.x = 390 + (i % 2) * 180; n.y = 260 + i * 240; });
-  creative.forEach((n, i) => { n.x = 1090 + (i % 2) * 200; n.y = 250 + i * 220; });
-  state.nodes.filter((n) => n.parentId).forEach((s, i) => {
-    const p = state.nodes.find((x) => x.id === s.parentId);
-    if (p) { s.x = p.x + (p.hemi === 'reason' ? -210 : 250); s.y = p.y - 60 + i * 40; }
+function getHybridIds() {
+  const ids = new Set();
+  state.edges.forEach((e) => {
+    const a = state.nodes.find((n) => n.id === e.from), b = state.nodes.find((n) => n.id === e.to);
+    if (a && b && a.hemi !== b.hemi) { ids.add(a.id); ids.add(b.id); }
   });
-  save(); render();
+  return ids;
+}
+
+function getFilteredNodes(includeVibe = false) {
+  const q = (document.getElementById('map-query').value || '').trim().toLowerCase();
+  const hybrids = getHybridIds();
+  return visibleNodes().filter((n) => {
+    if (includeVibe && activeVibe !== 'all' && n.vibe !== activeVibe) return false;
+    if (activeTag === 'reason' || activeTag === 'creative') { if (n.hemi !== activeTag) return false; }
+    else if (activeTag === 'attivo' || activeTag === 'scintilla') { if (n.energy !== activeTag) return false; }
+    else if (activeTag === 'ibridi') { if (!hybrids.has(n.id)) return false; }
+    else if (activeTag === 'da-testare') { if (!(n.ideas || []).some((i) => !i.done)) return false; }
+    if (!q) return true;
+    return n.title.toLowerCase().includes(q)
+      || (n.nextStep || '').toLowerCase().includes(q)
+      || (n.ideas || []).some((i) => i.text.toLowerCase().includes(q));
+  });
 }
 
 function renderEdges() {
-  const vis = visibleNodes();
-  const visIds = new Set(vis.map((n) => n.id));
+  const vis = visibleNodes(), visIds = new Set(vis.map((n) => n.id));
   let html = '';
   state.edges.forEach((e) => {
     if (!visIds.has(e.from) || !visIds.has(e.to)) return;
-    const a = vis.find((n) => n.id === e.from);
-    const b = vis.find((n) => n.id === e.to);
+    const a = vis.find((n) => n.id === e.from), b = vis.find((n) => n.id === e.to);
     if (!a || !b) return;
     const cross = a.hemi !== b.hemi;
-    const x1 = a.x + 112, y1 = a.y + 42, x2 = b.x + 112, y2 = b.y + 42;
-    const mx = (x1 + x2) / 2;
-    html += `<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none"
+    const x1 = a.x + 114, y1 = a.y + 42, x2 = b.x + 114, y2 = b.y + 42, mx = (x1 + x2) / 2;
+    html += `<path data-from="${e.from}" data-to="${e.to}" d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none"
       stroke="${cross ? '#f59e0b' : a.hemi === 'reason' ? '#2563eb88' : '#db277788'}"
-      stroke-width="${cross ? '2.5' : '2'}"
-      stroke-dasharray="${cross ? '7 6' : 'none'}" />`;
+      stroke-width="${cross ? '2.5' : '2'}" stroke-dasharray="${cross ? '7 6' : 'none'}" />`;
   });
   svg.innerHTML = html;
+}
+
+function applyMapQuery() {
+  const q = (document.getElementById('map-query').value || '').trim().toLowerCase();
+  const hasFilter = Boolean(q) || activeTag !== 'all';
+  const vis = visibleNodes();
+  const matched = new Set(getFilteredNodes(false).map((n) => n.id));
+
+  nodesLayer.querySelectorAll('.node').forEach((el, i) => {
+    const n = vis[i]; if (!n) return;
+    const hit = !hasFilter || matched.has(n.id);
+    el.classList.toggle('dimmed', !hit);
+    el.classList.toggle('match-highlight', hasFilter && hit);
+  });
+
+  svg.querySelectorAll('path').forEach((p) => {
+    const ok = !hasFilter || matched.has(p.dataset.from) || matched.has(p.dataset.to);
+    p.classList.toggle('edge-bridge', hasFilter && ok);
+    p.style.opacity = ok ? '1' : '0.16';
+  });
+}
+
+function removeEdgeBetween(aId, bId) {
+  const before = state.edges.length;
+  state.edges = state.edges.filter(
+    (e) => !((e.from === aId && e.to === bId) || (e.from === bId && e.to === aId))
+  );
+  if (state.edges.length === before) {
+    showToast('Nessun collegamento tra questi due nodi.');
+    return;
+  }
+  save();
+  render();
+  if (activeNodeId) renderNodeEdges(activeNodeId);
+  showToast('Collegamento rimosso.');
+}
+
+function renderNodeEdges(nodeId) {
+  const box = document.getElementById('edge-list');
+  const connected = state.edges.filter((e) => e.from === nodeId || e.to === nodeId);
+  if (!connected.length) {
+    box.innerHTML = '<small style="opacity:0.7">Nessun collegamento attivo.</small>';
+    return;
+  }
+  box.innerHTML = '';
+  connected.forEach((e) => {
+    const otherId = e.from === nodeId ? e.to : e.from;
+    const other = state.nodes.find((n) => n.id === otherId);
+    const row = document.createElement('div');
+    row.className = 'chip';
+    row.innerHTML = `<span>↔ ${other ? other.title : otherId}</span><button type="button" class="danger">✕</button>`;
+    row.querySelector('button').onclick = () => removeEdgeBetween(nodeId, otherId);
+    box.appendChild(row);
+  });
 }
 
 function render() {
   nodesLayer.innerHTML = '';
   const vis = visibleNodes();
   vis.forEach((node) => {
-    const isSub = Boolean(node.parentId);
     const el = document.createElement('div');
-    el.className = `node hemi-${node.hemi}${isSub ? ' sub-node' : ''}`;
+    el.className = `node hemi-${node.hemi}${node.parentId ? ' sub-node' : ''}`;
+    if (connectFrom === node.id) el.classList.add('connect-source');
+    if (unlinkFrom === node.id) el.classList.add('unlink-source');
     el.style.left = `${node.x}px`; el.style.top = `${node.y}px`;
-    const art = NODE_ART[node.art] || (node.hemi === 'reason' ? '🧠' : '🎨');
-    const done = (node.ideas || []).filter((i) => i.done).length;
-    const total = (node.ideas || []).length;
+    const done = (node.ideas || []).filter((i) => i.done).length, total = (node.ideas || []).length;
     el.innerHTML = `
       <div class="node-top">
-        <div class="node-art">${art}</div>
-        <div>
-          <div class="node-title">${node.title}</div>
-          <div class="node-sub">${node.hemi === 'reason' ? 'Ragione' : 'Creatività'} · ${node.energy}</div>
-        </div>
+        <div class="node-art">${NODE_ART[node.art] || (node.hemi === 'reason' ? '🧠' : '🎨')}</div>
+        <div><div class="node-title">${node.title}</div><div class="node-sub">${node.hemi === 'reason' ? 'Ragione' : 'Creatività'} · ${node.energy}</div></div>
       </div>
-      <div class="node-foot"><span>${done}/${total} competenze</span><span>Apri</span></div>
+      <div class="node-foot"><span>${done}/${total} prove</span><span>Apri</span></div>
     `;
 
     let dragging = false, moved = false, sx = 0, sy = 0, ox = 0, oy = 0;
     el.onmousedown = (ev) => {
-      if (ev.button !== 0) return;
+      if (ev.button !== 0 || connectMode || unlinkMode) return;
       ev.stopPropagation(); dragging = true; moved = false; sx = ev.clientX; sy = ev.clientY; ox = node.x; oy = node.y;
       document.onmousemove = (mv) => {
         if (!dragging) return;
@@ -189,13 +313,25 @@ function render() {
     el.onclick = (ev) => {
       ev.stopPropagation(); if (moved) return;
       if (connectMode) {
-        if (!connectFrom) connectFrom = node.id;
+        if (!connectFrom) { connectFrom = node.id; showToast('Seleziona il secondo nodo.'); render(); }
         else if (connectFrom !== node.id) {
-          if (!state.edges.some((e) => (e.from === connectFrom && e.to === node.id) || (e.from === node.id && e.to === connectFrom))) {
+          const exists = state.edges.some((e) => (e.from === connectFrom && e.to === node.id) || (e.from === node.id && e.to === connectFrom));
+          if (!exists) {
             state.edges.push({ from: connectFrom, to: node.id });
-            if (!state.unlockedSpecimens.includes('bridge')) state.unlockedSpecimens.push('bridge');
+            const a = state.nodes.find((n) => n.id === connectFrom), b = state.nodes.find((n) => n.id === node.id);
+            if (a && b && a.hemi !== b.hemi && !state.unlockedSpecimens.includes('bridge')) state.unlockedSpecimens.push('bridge');
+            state.log.unshift(`Collegati "${a?.title}" e "${b?.title}".`);
+            showToast('Collegamento creato.');
           }
-          connectFrom = null; save(); render(); updateProgress();
+          resetLinkModes(); save(); render(); updateProgress();
+        }
+        return;
+      }
+      if (unlinkMode) {
+        if (!unlinkFrom) { unlinkFrom = node.id; showToast('Seleziona il nodo collegato da rimuovere.'); render(); }
+        else if (unlinkFrom !== node.id) {
+          removeEdgeBetween(unlinkFrom, node.id);
+          resetLinkModes(); render();
         }
         return;
       }
@@ -203,109 +339,136 @@ function render() {
     };
     nodesLayer.appendChild(el);
   });
+
   renderEdges();
+  applyMapQuery();
+  if (viewMode === 'carousel') renderCarousel();
 }
 
-function awardXp(amount, specimenId, msg) {
-  state.xp += amount;
-  if (specimenId && !state.unlockedSpecimens.includes(specimenId)) state.unlockedSpecimens.push(specimenId);
-  if (msg) state.log.unshift(msg);
-  save(); updateProgress();
+function renderCarousel() {
+  const list = getFilteredNodes(true);
+  const stage = document.getElementById('car-stage');
+  const counter = document.getElementById('car-counter');
+  if (!list.length) {
+    stage.innerHTML = '<div class="car-card active">Nessun nodo con questo filtro.</div>';
+    counter.textContent = '0 / 0'; return;
+  }
+  carIndex = (carIndex + list.length) % list.length;
+  const prev = list[(carIndex - 1 + list.length) % list.length];
+  const curr = list[carIndex];
+  const next = list[(carIndex + 1) % list.length];
+  const card = (n, cls) => `
+    <div class="car-card ${cls}" data-id="${n.id}">
+      <div class="node-sub">${n.hemi === 'reason' ? '🧠 Ragione' : '🎨 Creatività'} · ${n.vibe || '10m'}</div>
+      <h3 style="margin:6px 0">${NODE_ART[n.art] || '✨'} ${n.title}</h3>
+      <div class="stage-banner">${getStageLabel(n)}</div>
+      <p style="font-size:0.82rem;color:var(--muted);margin-top:8px">Prossimo passo: ${n.nextStep || 'Apri per aggiungerne uno'}</p>
+    </div>`;
+  stage.innerHTML = card(prev, '') + card(curr, 'active') + card(next, '');
+  counter.textContent = `${carIndex + 1} / ${list.length}`;
+  stage.querySelectorAll('.car-card').forEach((el) => { el.onclick = () => openNodeModal(el.dataset.id); });
+}
+
+function setViewMode(mode) {
+  viewMode = mode === 'carousel' ? 'carousel' : 'map';
+  document.getElementById('view-mode').value = viewMode;
+  const isCar = viewMode === 'carousel';
+  document.getElementById('carousel-view').hidden = !isCar;
+  viewport.hidden = isCar;
+  document.querySelector('.zoom-dock').hidden = isCar;
+  if (isCar) renderCarousel();
+  else { render(); applyMapQuery(); }
 }
 
 function openNodeModal(id) {
   activeNodeId = id;
-  const n = state.nodes.find((x) => x.id === id);
-  if (!n) return;
-  document.getElementById('nm-hemi').textContent = n.hemi === 'reason' ? 'EMISFERO RAGIONE' : 'EMISFERO CREATIVITÀ';
+  const n = state.nodes.find((x) => x.id === id); if (!n) return;
+  document.getElementById('nm-hemi').textContent = n.hemi === 'reason' ? 'RAGIONE' : 'CREATIVITÀ';
   document.getElementById('nm-title').textContent = n.title;
   document.getElementById('nm-stage').textContent = getStageLabel(n);
   document.getElementById('nm-title-input').value = n.title;
   document.getElementById('nm-hemi-select').value = n.hemi;
+  document.getElementById('nm-vibe-select').value = n.vibe || '10m';
   document.getElementById('nm-energy-select').value = n.energy;
+  document.getElementById('nm-next-input').value = n.nextStep || '';
 
   const subList = document.getElementById('subnode-list');
   const subs = state.nodes.filter((x) => x.parentId === n.id);
   subList.innerHTML = subs.length ? '' : '<small style="opacity:0.7">Nessun sottonodo.</small>';
   subs.forEach((s) => {
-    const row = document.createElement('div');
-    row.className = 'chip';
-    row.innerHTML = `<span>🌿 ${s.title}</span><button>Apri</button>`;
-    row.querySelector('button').onclick = () => openNodeModal(s.id);
-    subList.appendChild(row);
+    const r = document.createElement('div'); r.className = 'chip';
+    r.innerHTML = `<span>🌿 ${s.title}</span><button type="button">Apri</button>`;
+    r.querySelector('button').onclick = () => openNodeModal(s.id);
+    subList.appendChild(r);
   });
 
-  renderIdeas(n);
+  const list = document.getElementById('idea-list'); list.innerHTML = '';
+  (n.ideas || []).forEach((idea) => {
+    const r = document.createElement('div'); r.className = `chip${idea.done ? ' done' : ''}`;
+    r.innerHTML = `<span>${idea.text}</span><div class="row"><button type="button" data-t>${idea.done ? 'Riattiva' : 'Fatto +10'}</button><button type="button" class="danger" data-d>✕</button></div>`;
+    r.querySelector('[data-t]').onclick = () => {
+      idea.done = !idea.done;
+      if (idea.done) {
+        state.xp += 10;
+        const spec = n.hemi === 'reason' ? 'caliper' : 'prism';
+        if (!state.unlockedSpecimens.includes(spec)) state.unlockedSpecimens.push(spec);
+        state.log.unshift(`Chiusa prova in "${n.title}": ${idea.text}`);
+      }
+      save(); updateProgress(); openNodeModal(n.id); render();
+    };
+    r.querySelector('[data-d]').onclick = () => { n.ideas = n.ideas.filter((x) => x.id !== idea.id); save(); updateProgress(); openNodeModal(n.id); render(); };
+    list.appendChild(r);
+  });
 
-  const qBox = document.getElementById('quiz-options');
-  const fb = document.getElementById('quiz-feedback');
-  fb.textContent = ''; qBox.innerHTML = '';
-  if (n.quiz) {
-    document.getElementById('quiz-question').textContent = n.quiz.q;
-    n.quiz.opts.forEach((opt, idx) => {
-      const b = document.createElement('button');
-      b.className = 'quiz-opt'; b.textContent = opt;
-      b.onclick = () => {
-        if (idx === n.quiz.ans) {
-          fb.textContent = 'Selezione superata! +25 XP.';
-          awardXp(25, n.quiz.specimen, `Quiz in "${n.title}" (+25 XP).`);
-        } else fb.textContent = 'Riprova.';
-      };
-      qBox.appendChild(b);
-    });
-  } else {
-    document.getElementById('quiz-question').textContent = 'Spunta le competenze qui sopra per far evolvere il nodo.';
-  }
+  renderNodeEdges(n.id);
   document.getElementById('node-modal-bg').classList.add('open');
 }
 
-function renderIdeas(n) {
-  const list = document.getElementById('idea-list');
-  list.innerHTML = '';
-  (n.ideas || []).forEach((idea) => {
-    const row = document.createElement('div');
-    row.className = `chip${idea.done ? ' done' : ''}`;
-    row.innerHTML = `<span>${idea.text}</span><div class="row"><button data-t>${idea.done ? 'Riattiva' : 'Fatto +10'}</button><button class="danger" data-d>✕</button></div>`;
-    row.querySelector('[data-t]').onclick = () => {
-      idea.done = !idea.done;
-      if (idea.done) awardXp(10, null, `Competenza: ${idea.text}`);
-      document.getElementById('nm-stage').textContent = getStageLabel(n);
-      save(); renderIdeas(n); render(); updateProgress();
-    };
-    row.querySelector('[data-d]').onclick = () => {
-      n.ideas = n.ideas.filter((x) => x.id !== idea.id);
-      document.getElementById('nm-stage').textContent = getStageLabel(n);
-      save(); renderIdeas(n); render(); updateProgress();
-    };
-    list.appendChild(row);
+function relayoutHemispheres() {
+  const reasonRoots = state.nodes.filter((n) => n.hemi === 'reason' && !n.parentId);
+  const creativeRoots = state.nodes.filter((n) => n.hemi === 'creative' && !n.parentId);
+  reasonRoots.forEach((n, i) => { n.x = 410 + (i % 2) * 150; n.y = 250 + i * 240; });
+  creativeRoots.forEach((n, i) => { n.x = 1100 + (i % 2) * 160; n.y = 250 + i * 240; });
+  state.nodes.filter((n) => n.parentId).forEach((sub, i) => {
+    const parent = state.nodes.find((p) => p.id === sub.parentId);
+    if (!parent) return;
+    const dir = parent.hemi === 'reason' ? -1 : 1;
+    sub.x = parent.x + dir * 230;
+    sub.y = parent.y - 55 + (i % 3) * 55;
   });
+  panX = 0; panY = 0; scale = 0.72;
+  applyTransform(); save(); render();
+  showToast('Emisferi riordinati.');
 }
 
 document.getElementById('subnode-add').onclick = () => {
-  const p = state.nodes.find((x) => x.id === activeNodeId);
-  const inp = document.getElementById('subnode-input');
+  const p = state.nodes.find((x) => x.id === activeNodeId), inp = document.getElementById('subnode-input');
   const title = inp.value.trim(); if (!p || !title) return;
   const id = `sub_${Date.now()}`;
-  state.nodes.push({ id, title, hemi: p.hemi, art: 'sub', energy: 'scintilla', parentId: p.id, x: p.x + 120, y: p.y - 80, ideas: [], tempts: [`Cosa vuoi testare su ${title}?`] });
+  const dir = p.hemi === 'reason' ? -1 : 1;
+  state.nodes.push({ id, title, hemi: p.hemi, vibe: p.vibe || '10m', art: 'sub', energy: 'scintilla', parentId: p.id, nextStep: '', x: p.x + dir * 230, y: p.y - 40, ideas: [] });
   state.edges.push({ from: p.id, to: id });
   state.showSubnodes = true; inp.value = '';
   save(); applyPrefs(); render(); openNodeModal(p.id);
+  showToast('Sottonodo aggiunto.');
 };
 
 document.getElementById('idea-add').onclick = () => {
-  const n = state.nodes.find((x) => x.id === activeNodeId);
-  const inp = document.getElementById('idea-input');
+  const n = state.nodes.find((x) => x.id === activeNodeId), inp = document.getElementById('idea-input');
   const txt = inp.value.trim(); if (!n || !txt) return;
   n.ideas.unshift({ id: `id_${Date.now()}`, text: txt, done: false });
-  inp.value = ''; save(); renderIdeas(n); render(); updateProgress();
+  inp.value = ''; save(); updateProgress(); openNodeModal(n.id); render();
 };
 
 document.getElementById('nm-save').onclick = () => {
   const n = state.nodes.find((x) => x.id === activeNodeId); if (!n) return;
   n.title = document.getElementById('nm-title-input').value.trim() || n.title;
   n.hemi = document.getElementById('nm-hemi-select').value;
+  n.vibe = document.getElementById('nm-vibe-select').value;
   n.energy = document.getElementById('nm-energy-select').value;
+  n.nextStep = document.getElementById('nm-next-input').value.trim();
   save(); render(); updateProgress(); document.getElementById('node-modal-bg').classList.remove('open');
+  showToast('Nodo salvato.');
 };
 
 document.getElementById('nm-delete').onclick = () => {
@@ -313,22 +476,74 @@ document.getElementById('nm-delete').onclick = () => {
   state.nodes = state.nodes.filter((x) => x.id !== n.id && x.parentId !== n.id);
   state.edges = state.edges.filter((e) => e.from !== n.id && e.to !== n.id);
   save(); render(); updateProgress(); document.getElementById('node-modal-bg').classList.remove('open');
+  showToast('Nodo eliminato.');
 };
 document.getElementById('nm-close').onclick = () => document.getElementById('node-modal-bg').classList.remove('open');
 
-// Menu a tendina al click
+// Menu & Auto-chiudi
 document.getElementById('btn-menu').onclick = (e) => {
   e.stopPropagation();
   const next = menuPanel.hidden;
   menuPanel.hidden = !next;
   e.currentTarget.setAttribute('aria-expanded', String(next));
 };
-document.addEventListener('click', () => { menuPanel.hidden = true; document.getElementById('btn-menu').setAttribute('aria-expanded', 'false'); });
+autoCloseBtn.onclick = () => {
+  state.autoCloseMenu = !state.autoCloseMenu;
+  save(); syncMenuAutoCloseUi();
+  showToast(state.autoCloseMenu ? 'Auto-chiudi menu attivo.' : 'Auto-chiudi menu disattivato.');
+};
+document.addEventListener('click', (ev) => {
+  if (!state.autoCloseMenu) return;
+  if (ev.target.closest('.menu-wrap')) return;
+  menuPanel.hidden = true;
+  document.getElementById('btn-menu').setAttribute('aria-expanded', 'false');
+});
+window.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape' && !menuPanel.hidden) {
+    menuPanel.hidden = true;
+    document.getElementById('btn-menu').setAttribute('aria-expanded', 'false');
+  }
+  if (viewMode !== 'carousel' || ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+  if (ev.key === 'ArrowLeft') { carIndex -= 1; renderCarousel(); }
+  if (ev.key === 'ArrowRight') { carIndex += 1; renderCarousel(); }
+});
 menuPanel.onclick = (e) => e.stopPropagation();
+
+// Filtri & Tag
+document.querySelectorAll('#tag-bar .tag-chip').forEach((btn) => {
+  btn.onclick = () => {
+    activeTag = btn.dataset.tag;
+    document.querySelectorAll('#tag-bar .tag-chip').forEach((b) => b.classList.toggle('active', b === btn));
+    carIndex = 0; applyMapQuery(); if (viewMode === 'carousel') renderCarousel();
+  };
+});
+document.getElementById('map-query').oninput = () => { carIndex = 0; applyMapQuery(); if (viewMode === 'carousel') renderCarousel(); };
+document.getElementById('btn-clear-filters').onclick = () => {
+  activeTag = 'all'; activeVibe = 'all'; document.getElementById('map-query').value = '';
+  document.querySelectorAll('#tag-bar .tag-chip').forEach((b) => b.classList.toggle('active', b.dataset.tag === 'all'));
+  document.querySelectorAll('.vibe-chip').forEach((b) => b.classList.toggle('active', b.dataset.vibe === 'all'));
+  carIndex = 0; applyMapQuery(); if (viewMode === 'carousel') renderCarousel();
+};
+
+// Vista & Carosello
+document.getElementById('view-mode').onchange = (e) => setViewMode(e.target.value);
+document.querySelectorAll('.vibe-chip').forEach((btn) => {
+  btn.onclick = () => {
+    activeVibe = btn.dataset.vibe;
+    document.querySelectorAll('.vibe-chip').forEach((b) => b.classList.toggle('active', b === btn));
+    carIndex = 0; renderCarousel();
+  };
+});
+document.getElementById('car-prev').onclick = () => { carIndex -= 1; renderCarousel(); };
+document.getElementById('car-next').onclick = () => { carIndex += 1; renderCarousel(); };
+document.getElementById('car-random').onclick = () => {
+  const list = getFilteredNodes(true); if (!list.length) return;
+  carIndex = Math.floor(Math.random() * list.length); renderCarousel();
+};
 
 // Pan & Zoom
 wrap.addEventListener('mousedown', (ev) => {
-  if (ev.target !== wrap && ev.target !== viewport && ev.target !== svg && ev.target !== nodesLayer && ev.target.closest('#brain-bg') === null) return;
+  if (ev.target !== wrap && ev.target !== viewport && ev.target !== svg && ev.target !== nodesLayer && !ev.target.closest('#brain-bg')) return;
   isPanning = true; wrap.classList.add('panning'); panStartX = ev.clientX - panX; panStartY = ev.clientY - panY;
 });
 window.addEventListener('mousemove', (ev) => { if (!isPanning) return; panX = ev.clientX - panStartX; panY = ev.clientY - panStartY; applyTransform(); });
@@ -338,52 +553,84 @@ document.getElementById('zoom-in').onclick = () => { scale = Math.min(1.5, scale
 document.getElementById('zoom-out').onclick = () => { scale = Math.max(0.4, scale - 0.1); applyTransform(); };
 document.getElementById('zoom-reset').onclick = () => { panX = 0; panY = 0; scale = 0.72; applyTransform(); };
 
-// Tentami
+// Tentami & Archivio
 function showTempt() {
-  const pool = [];
-  state.nodes.forEach((n) => (n.tempts || []).forEach((t) => pool.push({ n, t })));
-  currentTempt = pool[Math.floor(Math.random() * pool.length)];
-  if (!currentTempt) return;
-  document.getElementById('tm-box').hidden = true;
-  document.getElementById('tm-tag').textContent = `✨ ${currentTempt.n.hemi === 'reason' ? 'RAGIONE' : 'CREATIVITÀ'}`;
-  document.getElementById('tm-title').textContent = currentTempt.n.title;
-  document.getElementById('tm-body').textContent = currentTempt.t;
+  const pool = state.nodes.filter((n) => n.nextStep || (n.ideas || []).some((i) => !i.done));
+  const list = pool.length ? pool : state.nodes;
+  currentTempt = list[Math.floor(Math.random() * list.length)];
+  document.getElementById('tm-tag').textContent = currentTempt.hemi === 'reason' ? '🧠 RAGIONE' : '🎨 CREATIVITÀ';
+  document.getElementById('tm-title').textContent = currentTempt.title;
+  document.getElementById('tm-body').textContent = currentTempt.nextStep ? `Micro-passo: ${currentTempt.nextStep}` : 'Vuoi aggiungere una prova da 10 minuti?';
   document.getElementById('tempt-modal-bg').classList.add('open');
 }
 document.getElementById('btn-tempt').onclick = showTempt;
 document.getElementById('tm-next').onclick = showTempt;
 document.getElementById('tm-close').onclick = () => document.getElementById('tempt-modal-bg').classList.remove('open');
-document.getElementById('tm-yes').onclick = () => { currentTempt.n.energy = 'attivo'; document.getElementById('tm-box').hidden = false; document.getElementById('tm-box-title').textContent = 'Accettata!'; document.getElementById('tm-box-text').textContent = 'Aggiungi una competenza al volo.'; save(); render(); };
+document.getElementById('tm-yes').onclick = () => { const id = currentTempt.id; document.getElementById('tempt-modal-bg').classList.remove('open'); openNodeModal(id); };
 document.getElementById('tm-no').onclick = showTempt;
-document.getElementById('tm-later').onclick = () => { currentTempt.n.energy = 'scintilla'; state.log.unshift(`In pausa: ${currentTempt.t}`); document.getElementById('tm-box').hidden = false; document.getElementById('tm-box-title').textContent = 'Segnata nel diario'; document.getElementById('tm-box-text').textContent = 'Nessuna scadenza.'; save(); render(); };
-document.getElementById('tm-add-idea').onclick = () => {
-  const val = document.getElementById('tm-quick-idea').value.trim(); if (!val || !currentTempt) return;
-  currentTempt.n.ideas.unshift({ id: `id_${Date.now()}`, text: val, done: false });
-  document.getElementById('tm-quick-idea').value = ''; save(); updateProgress(); document.getElementById('tempt-modal-bg').classList.remove('open'); openNodeModal(currentTempt.n.id);
-};
+document.getElementById('tm-later').onclick = () => { state.log.unshift(`In osservazione: ${currentTempt.title}`); save(); document.getElementById('tempt-modal-bg').classList.remove('open'); showToast('Segnato nel diario.'); };
 
-// Archivio & Toolbar
 function openInfo(title, html) { document.getElementById('im-title').textContent = title; document.getElementById('im-content').innerHTML = html; document.getElementById('info-modal-bg').classList.add('open'); }
 document.getElementById('btn-specimens').onclick = () => openInfo('🔬 Specimeni', `<div class="specimen-grid">${SPECIMENS.map((s) => `<div class="specimen-card ${state.unlockedSpecimens.includes(s.id) ? '' : 'locked'}"><strong>${s.icon} ${s.name}</strong><p>${s.desc}</p></div>`).join('')}</div>`);
 document.getElementById('btn-log').onclick = () => openInfo('📜 Diario', `<ul>${state.log.slice(0, 12).map((x) => `<li>${x}</li>`).join('')}</ul>`);
 document.getElementById('im-close').onclick = () => document.getElementById('info-modal-bg').classList.remove('open');
 
+// Toolbar & Riprendi
+document.getElementById('resume-input').oninput = (e) => { state.resumeNote = e.target.value; save(); };
 document.getElementById('btn-toggle-subs').onclick = () => { state.showSubnodes = state.showSubnodes === false ? true : false; save(); applyPrefs(); render(); };
 document.getElementById('btn-add').onclick = () => {
   const id = `n_${Date.now()}`;
-  state.nodes.push({ id, title: 'Nuovo Nodo', hemi: 'creative', art: 'ux', energy: 'scintilla', parentId: null, x: 1200, y: 450, ideas: [], tempts: ['Primo esperimento?'] });
+  state.nodes.push({ id, title: 'Nuovo Nodo', hemi: 'creative', vibe: '10m', art: 'ux', energy: 'scintilla', parentId: null, nextStep: '', x: 1180, y: 460, ideas: [] });
   save(); render(); openNodeModal(id);
 };
-document.getElementById('btn-connect').onclick = (e) => { connectMode = !connectMode; connectFrom = null; e.target.classList.toggle('connecting', connectMode); };
-document.getElementById('btn-relayout').onclick = () => { layoutHemispheres(); menuPanel.hidden = true; };
+connectBtn.onclick = () => {
+  const next = !connectMode;
+  resetLinkModes();
+  connectMode = next;
+  connectBtn.classList.toggle('connecting', connectMode);
+  connectBtn.textContent = connectMode ? '🔗 Scegli 1° nodo' : '🔗 Ibrida';
+  showToast(connectMode ? 'Modalità Ibrida attiva: clicca 2 nodi.' : 'Modalità Ibrida disattivata.');
+  render();
+};
+unlinkBtn.onclick = () => {
+  const next = !unlinkMode;
+  resetLinkModes();
+  unlinkMode = next;
+  unlinkBtn.classList.toggle('unlinking', unlinkMode);
+  unlinkBtn.textContent = unlinkMode ? '✂️ Scegli 1° nodo' : '✂️ Scollega';
+  showToast(unlinkMode ? 'Modalità Scollega attiva: clicca 2 nodi.' : 'Modalità Scollega disattivata.');
+  render();
+};
+document.getElementById('btn-relayout').onclick = () => { relayoutHemispheres(); if (state.autoCloseMenu) menuPanel.hidden = true; };
 document.getElementById('theme-select').onchange = (e) => { state.theme = e.target.value; save(); applyPrefs(); renderEdges(); };
 document.getElementById('mascot-select').onchange = (e) => { state.mascot = e.target.value; save(); applyPrefs(); };
 document.getElementById('btn-dyslexia').onclick = () => { state.dyslexia = !state.dyslexia; save(); applyPrefs(); };
-document.getElementById('btn-reset').onclick = () => { localStorage.removeItem(KEY); state = structuredClone(defaultState); applyPrefs(); render(); menuPanel.hidden = true; };
-document.getElementById('btn-export').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })); a.download = 'darwin-atlas.json'; a.click(); };
+document.getElementById('btn-reset').onclick = () => {
+  localStorage.removeItem(KEY); state = normalizeState(null); resetLinkModes();
+  applyPrefs(); applyTransform(); setViewMode('map');
+  if (state.autoCloseMenu) menuPanel.hidden = true;
+  showToast('Atlante ripristinato.');
+};
+document.getElementById('btn-export').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+  a.download = 'darwin-atlas.json'; a.click();
+};
 document.getElementById('btn-import').onclick = () => document.getElementById('file-import').click();
-document.getElementById('file-import').onchange = (ev) => { const f = ev.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { state = JSON.parse(r.result); save(); applyPrefs(); render(); } catch { alert('JSON non valido'); } }; r.readAsText(f); };
+document.getElementById('file-import').onchange = (ev) => {
+  const f = ev.target.files?.[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      state = normalizeState(JSON.parse(r.result));
+      resetLinkModes(); save(); applyPrefs(); applyTransform(); setViewMode('map');
+      showToast('JSON importato.');
+    } catch { alert('JSON non valido'); }
+    ev.target.value = '';
+  };
+  r.readAsText(f);
+};
 
 applyPrefs();
 applyTransform();
-render();
+setViewMode('map');

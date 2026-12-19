@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Darwin Atlas — Ragione & Creatività</title>
+  <title>Darwin Atlas</title>
   <link rel="stylesheet" href="neuromap.css" />
 </head>
 <body data-theme="sun">
@@ -11,19 +11,25 @@
     <div class="brand">🧬 Darwin<span>Atlas</span></div>
 
     <div class="hud-stats">
-      <div class="species-pill" id="species-status">🥚 Lv.1 · 0 XP</div>
-      <button id="btn-specimens">🔬 <span id="specimen-count">0</span></button>
-      <button id="btn-log">📜 Diario</button>
+      <div class="species-pill" id="species-status">🧬 Lv.1 · 0 XP</div>
+      <button type="button" id="btn-specimens">🔬 <span id="specimen-count">0</span></button>
+      <button type="button" id="btn-log">📜 Diario</button>
     </div>
 
     <div class="toolbar">
-      <button class="tempt" id="btn-tempt">✨ Tentami</button>
-      <button id="btn-add">+ Nodo</button>
-      <button id="btn-connect">🔗 Ibrida</button>
-      <button id="btn-toggle-subs" aria-pressed="true">🌿 Sottonodi: ON</button>
+      <button type="button" class="tempt" id="btn-tempt">✨ Tentami</button>
+      <button type="button" id="btn-add">+ Nodo</button>
+      <button type="button" id="btn-connect">🔗 Ibrida</button>
+      <button type="button" id="btn-unlink">✂️ Scollega</button>
+      <button type="button" id="btn-toggle-subs" aria-pressed="true">🌿 Sottonodi: ON</button>
+
+      <select id="view-mode" title="Modalità di navigazione">
+        <option value="map">🗺️ Mappa completa</option>
+        <option value="carousel">🎬 Carosello (Scelta film)</option>
+      </select>
 
       <div class="menu-wrap">
-        <button id="btn-menu" aria-expanded="false" aria-controls="menu-panel">☰ Opzioni</button>
+        <button type="button" id="btn-menu" aria-expanded="false" aria-controls="menu-panel">☰ Opzioni</button>
         <div class="menu-panel" id="menu-panel" hidden>
           <div class="menu-group">
             <label for="theme-select">Tema</label>
@@ -43,71 +49,99 @@
               <option value="🦉">🦉 Gufo Stellare</option>
             </select>
           </div>
-          <button id="btn-relayout">◎ Riordina Emisferi</button>
-          <button id="btn-dyslexia" aria-pressed="false">Aa Dislessia</button>
+          <button type="button" id="btn-relayout">◎ Riordina Emisferi</button>
+          <button type="button" id="btn-dyslexia" aria-pressed="false">Aa Dislessia</button>
+          <button type="button" id="btn-autoclose-menu" aria-pressed="true">Auto-chiudi menu: ON</button>
           <hr />
-          <button id="btn-export">Esporta JSON</button>
-          <button id="btn-import">Importa JSON</button>
-          <button class="danger" id="btn-reset">Reset base</button>
+          <button type="button" id="btn-export">Esporta JSON</button>
+          <button type="button" id="btn-import">Importa JSON</button>
+          <button type="button" class="danger" id="btn-reset">Reset base</button>
           <input type="file" id="file-import" accept=".json" hidden />
         </div>
       </div>
     </div>
   </header>
 
+  <div id="filter-bar" class="filter-bar">
+    <input id="map-query" type="search" placeholder="Cerca nodo, competenza o nota..." />
+    <div id="tag-bar" class="tag-chips" aria-label="Tag rapidi">
+      <button type="button" class="tag-chip active" data-tag="all">Tutti</button>
+      <button type="button" class="tag-chip" data-tag="reason">#ragione</button>
+      <button type="button" class="tag-chip" data-tag="creative">#creativita</button>
+      <button type="button" class="tag-chip" data-tag="attivo">#attivo</button>
+      <button type="button" class="tag-chip" data-tag="scintilla">#scintilla</button>
+      <button type="button" class="tag-chip" data-tag="ibridi">#ibridi</button>
+      <button type="button" class="tag-chip" data-tag="da-testare">#da-testare</button>
+    </div>
+    <button type="button" id="btn-clear-filters">Pulisci</button>
+  </div>
+
   <div id="canvas-wrap">
     <div id="viewport">
-      <!-- Sfondo emisferi dentro il viewport (mai sopra i nodi) -->
       <svg id="brain-bg" viewBox="0 0 1800 1100" aria-hidden="true">
-        <path class="hemi-left" d="M870,150 C520,120 220,280 220,550 C220,820 520,960 870,940 Z" />
-        <path class="hemi-right" d="M930,150 C1280,120 1580,280 1580,550 C1580,820 1280,960 930,940 Z" />
-        <line x1="900" y1="110" x2="900" y2="990" class="divider" />
-        <text x="520" y="120" class="hemi-label">RAGIONE &amp; LOGICA</text>
-        <text x="1260" y="120" class="hemi-label">CREATIVITÀ &amp; VITA</text>
+        <path class="hemi-left" d="M870,160 C520,130 220,290 220,560 C220,830 520,970 870,950 Z" />
+        <path class="hemi-right" d="M930,160 C1280,130 1580,290 1580,560 C1580,830 1280,970 930,950 Z" />
+        <line x1="900" y1="120" x2="900" y2="1000" class="divider" />
+        <text x="520" y="205" class="hemi-label">RAGIONE &amp; LOGICA</text>
+        <text x="1280" y="205" class="hemi-label">CREATIVITÀ &amp; VITA</text>
       </svg>
       <svg id="edges"></svg>
       <div id="nodes-layer"></div>
     </div>
 
     <div class="zoom-dock">
-      <button id="zoom-out">−</button>
-      <span id="zoom-label">100%</span>
-      <button id="zoom-in">+</button>
-      <button id="zoom-reset">Centra</button>
+      <button type="button" id="zoom-out">−</button>
+      <span id="zoom-label">72%</span>
+      <button type="button" id="zoom-in">+</button>
+      <button type="button" id="zoom-reset">Centra</button>
+    </div>
+
+    <div id="carousel-view" hidden>
+      <div class="car-controls">
+        <button type="button" class="vibe-chip active" data-vibe="all">Tutti</button>
+        <button type="button" class="vibe-chip" data-vibe="10m">⚡ 10 min</button>
+        <button type="button" class="vibe-chip" data-vibe="focus">🧠 Focus</button>
+        <button type="button" class="vibe-chip" data-vibe="relax">✨ Relax</button>
+        <button type="button" class="tempt" id="car-random">🎲 Sorprendimi</button>
+      </div>
+      <div class="car-row">
+        <button type="button" id="car-prev" aria-label="Precedente">◀</button>
+        <div id="car-stage"></div>
+        <button type="button" id="car-next" aria-label="Successivo">▶</button>
+      </div>
+      <div id="car-counter">1 / 1</div>
     </div>
   </div>
 
-  <!-- Barra avanzamento in fondo con grafico + omini -->
   <footer id="progress-dock">
     <div class="evo-figures">
-      <div class="evo-item" id="evo-reason">
+      <div class="evo-item">
         <span class="fig" id="fig-reason">🥚</span>
-        <div>
-          <strong>Ragione</strong>
-          <small id="pct-reason">0%</small>
-        </div>
+        <div><strong>Ragione</strong><small id="pct-reason">0%</small></div>
       </div>
-      <div class="evo-item" id="evo-creative">
+      <div class="evo-item">
         <span class="fig" id="fig-creative">🥚</span>
-        <div>
-          <strong>Creatività</strong>
-          <small id="pct-creative">0%</small>
-        </div>
+        <div><strong>Creatività</strong><small id="pct-creative">0%</small></div>
       </div>
     </div>
 
-    <svg id="progress-chart" viewBox="0 0 280 54" aria-label="Grafico avanzamento emisferi">
+    <svg id="progress-chart" viewBox="0 0 280 52" aria-label="Avanzamento emisferi">
       <text x="0" y="16" class="chart-lbl">Ragione</text>
-      <rect x="76" y="6" width="160" height="12" rx="6" class="bar-bg" />
-      <rect id="bar-reason" x="76" y="6" width="0" height="12" rx="6" class="bar-reason" />
-      <text x="0" y="40" class="chart-lbl">Creatività</text>
-      <rect x="76" y="30" width="160" height="12" rx="6" class="bar-bg" />
+      <rect x="76" y="7" width="170" height="12" rx="6" class="bar-bg" />
+      <rect id="bar-reason" x="76" y="7" width="0" height="12" rx="6" class="bar-reason" />
+      <text x="0" y="39" class="chart-lbl">Creatività</text>
+      <rect x="76" y="30" width="170" height="12" rx="6" class="bar-bg" />
       <rect id="bar-creative" x="76" y="30" width="0" height="12" rx="6" class="bar-creative" />
     </svg>
 
+    <div class="resume-box">
+      <label for="resume-input">Riparti da qui:</label>
+      <input id="resume-input" type="text" placeholder="Una riga per domani..." />
+    </div>
+
     <div class="mascot-badge" id="mascot-badge" hidden>
       <span id="mascot-icon">🔭</span>
-      <small>Tema Costellazione</small>
+      <small>Costellazione</small>
     </div>
   </footer>
 
@@ -120,7 +154,7 @@
           <h2 id="nm-title">Titolo</h2>
           <div class="stage-banner" id="nm-stage"></div>
         </div>
-        <button id="nm-close">✕</button>
+        <button type="button" id="nm-close">✕</button>
       </div>
 
       <div class="row">
@@ -129,76 +163,77 @@
           <option value="reason">🧠 Ragione</option>
           <option value="creative">🎨 Creatività</option>
         </select>
-        <select id="nm-energy-select">
-          <option value="attivo">🟢 Adattato</option>
-          <option value="scintilla">🟡 Mutazione</option>
-          <option value="riposo">⚪ Quiescente</option>
+        <select id="nm-vibe-select">
+          <option value="10m">⚡ 10 min</option>
+          <option value="focus">🧠 Focus</option>
+          <option value="relax">✨ Relax</option>
         </select>
+        <select id="nm-energy-select">
+          <option value="attivo">🟢 Attivo</option>
+          <option value="scintilla">🟡 Scintilla</option>
+          <option value="riposo">⚪ Riposo</option>
+        </select>
+      </div>
+
+      <div class="section-box">
+        <strong>📍 Prossimo micro-passo (riparti da qui)</strong>
+        <input id="nm-next-input" placeholder="Es. Chiudere i 3 bug di CineBiblioTracker v1.0..." />
       </div>
 
       <div class="section-box">
         <strong>🌿 Sottonodi</strong>
         <div class="row">
           <input id="subnode-input" class="flex-1" placeholder="Nuovo sottonodo..." />
-          <button id="subnode-add">+ Aggiungi</button>
+          <button type="button" id="subnode-add">+ Aggiungi</button>
         </div>
         <div id="subnode-list" class="list"></div>
       </div>
 
       <div class="section-box">
-        <strong>🧬 Competenze & Mutazioni</strong>
+        <strong>🧬 Competenze &amp; Prove</strong>
         <div class="row">
           <input id="idea-input" class="flex-1" placeholder="Nuova competenza da spuntare..." />
-          <button class="primary" id="idea-add">Aggiungi</button>
+          <button type="button" class="primary" id="idea-add">Aggiungi</button>
         </div>
         <div id="idea-list" class="list"></div>
       </div>
 
       <div class="section-box">
-        <strong>🔬 Pressione Selettiva (+25 XP)</strong>
-        <p id="quiz-question"></p>
-        <div id="quiz-options" class="quiz-options"></div>
-        <div id="quiz-feedback" class="feedback"></div>
+        <strong>🔗 Collegamenti attivi</strong>
+        <div id="edge-list" class="list"></div>
       </div>
 
       <div class="modal-actions between">
-        <button class="danger" id="nm-delete">Elimina</button>
-        <button class="primary" id="nm-save">Salva</button>
+        <button type="button" class="danger" id="nm-delete">Elimina</button>
+        <button type="button" class="primary" id="nm-save">Salva</button>
       </div>
     </div>
   </div>
 
-  <!-- Pop-up Tentami -->
+  <!-- Tentami -->
   <div id="tempt-modal-bg" class="modal-bg">
     <div class="modal">
       <span class="tag" id="tm-tag">✨ TENTAZIONE</span>
       <h2 id="tm-title">Titolo</h2>
       <p id="tm-body"></p>
       <div class="choice-row">
-        <button class="choice-yes" id="tm-yes">Sì!</button>
-        <button id="tm-no">Non proprio</button>
-        <button class="choice-later" id="tm-later">Ci penserò</button>
-      </div>
-      <div id="tm-box" class="box" hidden>
-        <strong id="tm-box-title"></strong>
-        <p id="tm-box-text"></p>
-        <div class="row">
-          <input id="tm-quick-idea" class="flex-1" placeholder="Aggancia una competenza rapida..." />
-          <button class="primary" id="tm-add-idea">Invia</button>
-        </div>
+        <button type="button" class="choice-yes" id="tm-yes">Sì (10 min)</button>
+        <button type="button" id="tm-no">Non ora</button>
+        <button type="button" class="choice-later" id="tm-later">Ci penserò</button>
       </div>
       <div class="modal-actions">
-        <button id="tm-close">Chiudi</button>
-        <button class="tempt" id="tm-next">Altra idea</button>
+        <button type="button" id="tm-close">Chiudi</button>
+        <button type="button" class="tempt" id="tm-next">Altra idea</button>
       </div>
     </div>
   </div>
 
+  <!-- Archivio -->
   <div id="info-modal-bg" class="modal-bg">
     <div class="modal">
       <div class="modal-top">
         <h2 id="im-title">Archivio</h2>
-        <button id="im-close">✕</button>
+        <button type="button" id="im-close">✕</button>
       </div>
       <div id="im-content"></div>
     </div>
